@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        /* ====== GLOBAL STYLES ====== */
+        body {
+            margin: 0;
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            background: linear-gradient(to right, #d7e8f7, #e6f3ff);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ====== HEADER ====== */
+        header {
+            background: linear-gradient(90deg, #0077b6, #00b4d8);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin-top: 8px;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* ====== NAVBAR ====== */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #023e8a;
+            padding: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: #f1f1f1;
+            text-decoration: none;
+            margin: 10px 20px;
+            font-weight: 600;
+            font-size: 1.05em;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #00b4d8;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00b4d8;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ====== MAIN CONTENT ====== */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding: 50px 10%;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            color: #0077b6;
+            font-size: 1.6em;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        .card a {
+            background: linear-gradient(90deg, #00b4d8, #0077b6);
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .card a:hover {
+            background: linear-gradient(90deg, #0077b6, #023e8a);
+            transform: scale(1.05);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: #023e8a;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 0.9em;
+            margin-top: 50px;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2em;
+            }
+            nav a {
+                margin: 8px;
+                font-size: 0.95em;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<!-- ====== HEADER ====== -->
+<header>
+    <h1>🏥 Hospital Management System</h1>
+    <p>Your health, our priority</p>
+</header>
+
+<!-- ====== NAVIGATION ====== -->
+<nav>
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/doctors}">Doctors</a>
+    <a th:href="@{/appointments}">Appointments</a>
+    <a th:href="@{/bills}">Bills</a>
+    <a th:href="@{/logout}">Logout</a>
+</nav>
+
+<!-- ====== DASHBOARD CARDS ====== -->
+<div class="container">
+    <div class="card">
+        <h2>👩‍⚕️ Manage Patients</h2>
+        <p>Register, update, and track all patient records with ease.</p>
+        <a th:href="@{/patients}">Go to Patients</a>
+    </div>
+
+    <div class="card">
+        <h2>🧑‍⚕️ Manage Doctors</h2>
+        <p>View doctor details, specialties, and availability schedules.</p>
+        <a th:href="@{/doctors}">Go to Doctors</a>
+    </div>
+
+    <div class="card">
+        <h2>📅 Appointments</h2>
+        <p>Schedule, edit, and view appointments efficiently.</p>
+        <a th:href="@{/appointments}">Go to Appointments</a>
+    </div>
+
+    <div class="card">
+        <h2>💳 Billing</h2>
+        <p>Generate and manage patient bills with real-time tracking.</p>
+        <a th:href="@{/bills}">Go to Bills</a>
+    </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+    &copy; 2025 Hospital Management System | Designed with 💙 for Better Healthcare
+</footer>
+</body>
+</html>
